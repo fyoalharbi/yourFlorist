@@ -11,7 +11,7 @@
 //    const r = new B3D.Renderer(canvas);
 //    r.setScene(B3D.build(ids, wrap, seed), true);
 // ─────────────────────────────────────────────
-(function () {
+export const B3D = (function () {
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const seeded = (s) => { let x = [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7) || 1; return () => ((x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -765,5 +765,5 @@
     }
   }
 
-  window.B3D = { SPECIES, WRAPS, CARD, build, arrange, shift, single, Renderer };
+  return { SPECIES, WRAPS, CARD, build, arrange, shift, single, Renderer };
 })();

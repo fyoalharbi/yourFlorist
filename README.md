@@ -22,17 +22,30 @@ stems and leaves in line glyphs, folded paper with a ribbon. Drag it to turn it.
 
 ## Files
 
-- `index.html`, `style.css`: the page and its look
-- `app.js`: the composer, the link format, the gift page, saving the image and the GIF, English/Arabic
-- `bouquet3d.js`: the flowers, the wrap, and the 3D ASCII renderer
-- `gif.js`: a small animated-GIF encoder for saving the turning bouquet
-- `og.png`: the image shown when a link is pasted into a chat
+- `index.html`: the page
+- `src/style.css`: its look
+- `src/app.js`: the composer, the link format, the gift page, saving the image and the GIF, English/Arabic
+- `src/bouquet3d.js`: the flowers, the wrap, and the 3D ASCII renderer
+- `src/gif.js`: a small animated-GIF encoder for saving the turning bouquet
+- `public/og.png`: the image shown when a link is pasted into a chat
 
 ## Run locally
 
+Built with [Vite](https://vite.dev). No runtime dependencies.
+
 ```sh
-python -m http.server 4321   # http://localhost:4321
+npm install
+npm run dev       # http://localhost:5173, reloads as you edit
+npm run build     # production build in dist/
+npm run preview   # serve dist/ to check the build
 ```
 
-Pushing to `main` publishes the site via GitHub Pages. When a script or the stylesheet changes,
-bump the `?v=` on its link in `index.html` so browsers fetch the new copy.
+Vite fingerprints the script and stylesheet on every build, so browsers always fetch the new
+copy; there is no `?v=` to bump any more.
+
+## Deploying
+
+- **Vercel / Netlify / Cloudflare Pages**: import the repo; they detect Vite. Build command
+  `npm run build`, output folder `dist`.
+- **GitHub Pages**: `.github/workflows/pages.yml` builds and publishes on every push to `main`.
+  In the repo's Settings → Pages, set Source to **GitHub Actions**.
