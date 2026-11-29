@@ -1,7 +1,7 @@
 # yourFlorist
 
 Pick flowers, write a note, and send someone a bouquet as a link:
-**https://fyoalharbi.github.io/yourFlorist/**
+**https://yourflourist.sudf.dev**
 
 The bouquet is drawn in 3D ASCII in the Herbarium style of
 [fyoalharbi/Fayhaa](https://github.com/fyoalharbi/Fayhaa): petals of live 0/1 bits, gold `@8` eyes,
