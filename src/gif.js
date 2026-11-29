@@ -2,7 +2,7 @@
 // the picture (the rest is left as the frame before drew it). No dependencies.
 //    const blob = GIF.encode(W, H, [{ x, y, w, h, data }], delayInHundredths)
 // The first frame must cover the whole W×H; `data` is RGBA, as from getImageData.
-(function () {
+export const GIF = (function () {
   const bin = (d, i) => ((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3);
 
   // the 256 most common colours, each the average of what fell into its 5-bit-a-channel bin
@@ -64,5 +64,5 @@
     return new Blob(parts, { type: 'image/gif' });
   }
 
-  window.GIF = { encode };
+  return { encode };
 })();

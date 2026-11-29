@@ -1,13 +1,17 @@
 // yourFlorist: pick flowers, write a note, send the bouquet as a link.
 // The bouquet itself is drawn in 3D ASCII by bouquet3d.js. The whole bouquet +
 // note lives in the URL hash, so there is no server and nothing is stored anywhere.
+import './style.css';
+import { B3D } from './bouquet3d.js';
+import { GIF } from './gif.js';
+
 (function () {
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  const { SPECIES, WRAPS } = window.B3D;
+  const { SPECIES, WRAPS } = B3D;
   const MAX = 12, AUTO = 15;            // AUTO: no centre flower chosen (fits the 4 bits it travels in)
   let plate3d = null, gift3d = null, current = null;
 
